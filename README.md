@@ -13,12 +13,7 @@ Compatible with any coding agent that supports skills. For agents that read from
 
 ## Installation
 
-Clone or download this repo, then copy it into your project's `.claude/skills/` directory:
-
-```bash
-git clone https://github.com/coleam00/excalidraw-diagram-skill.git
-cp -r excalidraw-diagram-skill .claude/skills/excalidraw-diagram
-```
+See `INSTALL.md` for instructions on installing this skill into a project on this machine.
 
 ## Setup
 
@@ -31,9 +26,7 @@ Just tell your agent: *"Set up the Excalidraw diagram skill renderer by followin
 **Option B: Manual**
 
 ```bash
-cd .claude/skills/excalidraw-diagram/references
-uv sync
-uv run playwright install chromium
+cd .claude/skills/excalidraw-diagram/references && uv sync && uv run playwright install chromium
 ```
 
 ## Usage
@@ -58,6 +51,7 @@ excalidraw-diagram/
     element-templates.md            # JSON templates for each element type
     json-schema.md                  # Excalidraw JSON format reference
     render_excalidraw.py            # Render .excalidraw to PNG
+    render                          # Wrapper script (handles timeout)
     render_template.html            # Browser template for rendering
     pyproject.toml                  # Python dependencies (playwright)
 ```

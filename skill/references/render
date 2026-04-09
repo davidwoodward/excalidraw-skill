@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Render an .excalidraw file to PNG.
+# Usage: .claude/skills/excalidraw-diagram/references/render <file.excalidraw> [options]
+#
+# Wraps render_excalidraw.py with a hard 90-second timeout so Chromium
+# can never hang the system indefinitely.
+DIR="$(dirname "$(readlink -f "$0")")"
+exec timeout --signal=KILL 90 uv run --project "$DIR" python "$DIR/render_excalidraw.py" "$@"

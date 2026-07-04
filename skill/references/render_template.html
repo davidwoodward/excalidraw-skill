@@ -13,7 +13,13 @@
   <div id="root"></div>
 
   <script type="module">
-    import { exportToSvg } from "https://esm.sh/@excalidraw/excalidraw?bundle";
+    // Pinned to a specific esm.sh snapshot (v135) + exact excalidraw version.
+    // The floating "https://esm.sh/@excalidraw/excalidraw?bundle" URL breaks
+    // whenever esm.sh re-resolves a transitive dep: @excalidraw 0.18.1 pulls
+    // @braintree/sanitize-url@6.0.2/es2022/dist/constants.mjs, which now 404s
+    // on the latest esm.sh build and stalls the module load forever. The v135
+    // snapshot resolves the whole graph cleanly. Bump deliberately if upgrading.
+    import { exportToSvg } from "https://esm.sh/v135/@excalidraw/excalidraw@0.18.1?bundle";
 
     window.renderDiagram = async function(jsonData) {
       try {

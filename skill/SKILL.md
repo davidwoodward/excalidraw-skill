@@ -7,7 +7,8 @@ description: Create Excalidraw diagram JSON files that make visual arguments. Us
 
 Generate `.excalidraw` JSON files that **argue visually**, not just display information.
 
-**Setup:** If the user asks you to set up this skill (renderer, dependencies, etc.), see `README.md` for instructions.
+Resolve `<skill-directory>` to the directory containing this `SKILL.md`. If the
+renderer is not set up, follow **First-Time Setup** below.
 
 ## Customization
 
@@ -207,7 +208,7 @@ After generating the JSON, you MUST run the render-view-fix loop until the diagr
 
 ## Large / Comprehensive Diagram Strategy
 
-**For comprehensive or technical diagrams, you MUST build the JSON one section at a time.** Do NOT attempt to generate the entire file in a single pass. This is a hard constraint — Claude Code has a ~32,000 token output limit per response, and a comprehensive diagram easily exceeds that in one shot. Even if it didn't, generating everything at once leads to worse quality. Section-by-section is better in every way.
+**For comprehensive or technical diagrams, you MUST build the JSON one section at a time.** Do NOT attempt to generate the entire file in a single pass. Coding agents have finite output limits, and a comprehensive diagram can exceed them in one shot. Even when it fits, generating everything at once leads to worse quality. Section-by-section is better in every way.
 
 ### The Section-by-Section Workflow
 
@@ -451,10 +452,10 @@ You cannot judge a diagram from JSON alone. After generating or editing the Exca
 ### How to Render
 
 ```bash
-.claude/skills/excalidraw-diagram/references/render <path-to-file.excalidraw>
+<skill-directory>/references/render <path-to-file.excalidraw>
 ```
 
-This outputs a PNG next to the `.excalidraw` file. Then use the **Read tool** on the PNG to actually view it.
+This outputs a PNG next to the `.excalidraw` file. Then use the agent's image-viewing tool on the PNG to inspect it.
 
 ### The Loop
 
@@ -503,7 +504,7 @@ The loop is done when:
 ### First-Time Setup
 If the render script hasn't been set up yet:
 ```bash
-cd .claude/skills/excalidraw-diagram/references && uv sync && uv run playwright install chromium
+cd <skill-directory>/references && uv sync && uv run playwright install chromium
 ```
 
 ---
